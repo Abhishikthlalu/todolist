@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todoist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>#Todoist</h1>
+            <p class="subtitle">Stay Organized</p>
+        </header>
+
+        <section class="input-section">
+            <input type="text" id="taskInput" placeholder="Add a new task..." aria-label="New task input">
+            <button id="addBtn" aria-label="Add task">
+                <span class="add-icon">+</span> Add
+            </button>
+        </section>
+
+        <nav class="filter-section">
+            <button class="filter-btn active" data-filter="all">All (<span id="allCount">0</span>)</button>
+            <button class="filter-btn" data-filter="active">Active (<span id="activeCount">0</span>)</button>
+            <button class="filter-btn" data-filter="completed">Completed (<span id="completedCount">0</span>)</button>
+        </nav>
+
+        <ul id="taskList" aria-label="Task list"></ul>
+        <p id="emptyState" class="empty-state hidden">No tasks yet. Add one to get started!</p>
+    </main>
+
+    <div id="confirmModal" class="modal" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <p>Are you sure you want to delete this task?</p>
+            <div class="modal-buttons">
+                <button id="confirmYes" class="confirm-btn">Yes</button>
+                <button id="confirmNo" class="cancel-btn">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
